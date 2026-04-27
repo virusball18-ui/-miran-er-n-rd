@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoQuiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+      <div class="logo">🌍</div>
+      <h1>GeoQuiz</h1>
+      <p class="subtitle">Test kunnskapen din om verden!</p>
+
+      <div class="category-select">
+        <h2>Velg kategori</h2>
+        <div class="category-buttons">
+          <button class="cat-btn active" data-cat="all">🌐 Alle</button>
+          <button class="cat-btn" data-cat="flags">🚩 Flagg</button>
+          <button class="cat-btn" data-cat="capitals">🏛️ Hovedsteder</button>
+          <button class="cat-btn" data-cat="continents">🗺️ Kontinenter</button>
+        </div>
+      </div>
+
+      <div class="difficulty-select">
+        <h2>Vanskelighetsgrad</h2>
+        <div class="diff-buttons">
+          <button class="diff-btn active" data-diff="easy">😊 Lett</button>
+          <button class="diff-btn" data-diff="medium">🤔 Medium</button>
+          <button class="diff-btn" data-diff="hard">💀 Vanskelig</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-btn">Start spillet!</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="game-header">
+        <div class="score-box">⭐ <span id="score">0</span></div>
+        <div class="progress-box">
+          <span id="question-num">1</span> / <span id="total-questions">10</span>
+        </div>
+        <div class="timer-box">⏱️ <span id="timer">15</span>s</div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <div class="question-card">
+        <div id="question-category" class="question-category"></div>
+        <div id="question-display" class="question-display"></div>
+        <div id="question-text" class="question-text"></div>
+      </div>
+
+      <div id="answers" class="answers-grid"></div>
+
+      <div id="feedback" class="feedback hidden">
+        <div id="feedback-icon"></div>
+        <div id="feedback-text"></div>
+        <div id="feedback-fact" class="fun-fact"></div>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+      <div id="result-emoji" class="result-emoji"></div>
+      <h1>Ferdig!</h1>
+      <div class="result-score">
+        <div class="big-score"><span id="final-score">0</span> / <span id="final-total">10</span></div>
+        <div id="result-message" class="result-message"></div>
+      </div>
+      <div class="result-stats">
+        <div class="stat">
+          <div class="stat-val" id="stat-correct">0</div>
+          <div class="stat-label">Riktige</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-wrong">0</div>
+          <div class="stat-label">Feil</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-time">0s</div>
+          <div class="stat-label">Gj.sn. tid</div>
+        </div>
+      </div>
+      <div class="result-buttons">
+        <button id="play-again-btn" class="primary-btn">Spill igjen</button>
+        <button id="menu-btn" class="secondary-btn">Meny</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
